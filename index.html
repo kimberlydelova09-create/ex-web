@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JULIUS PAUL FRANK TO-DO LIST (Y2K ERA)</title>
+  <!-- Google Fonts: Bungee (Bold Pop Art) & Space Grotesk -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Space+Grotesk:wght@600;700;900&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      /* Palet Warna Paul Frank / Y2K Streetwear Classic */
+      --cream-bg: #f4eee1;
+      --card-bg: #fffbf2;
+      --paul-red: #e62b2b;
+      --paul-mustard: #f4b41a;
+      --paul-blue: #2a6f97;
+      --charcoal: #1e1e24;
+      --border-black: #121212;
+      --soft-gray: #e2dac9;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    body {
+      background-color: var(--cream-bg);
+      /* Pola Dotted Retro khas 2000-an */
+      background-image: radial-gradient(var(--soft-gray) 18%, transparent 18%);
+      background-size: 20px 20px;
+      color: var(--charcoal);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    /* Outer Wrapper dengan Aksesori Sticker Y2K */
+    .app-wrapper {
+      position: relative;
+      width: 100%;
+      max-width: 480px;
+    }
+
+    /* Stiker Hiasan Retro */
+    .sticker-tag {
+      position: absolute;
+      top: -18px;
+      right: 15px;
+      background: var(--paul-mustard);
+      color: var(--border-black);
+      font-family: 'Bungee', cursive;
+      font-size: 0.75rem;
+      padding: 6px 14px;
+      border: 3px solid var(--border-black);
+      border-radius: 20px;
+      transform: rotate(5deg);
+      box-shadow: 3px 3px 0px var(--border-black);
+      z-index: 10;
+      letter-spacing: 1px;
+    }
+
+    /* Main Container (Neo-Brutalism Pop Art) */
+    .app-card {
+      background: var(--card-bg);
+      border: 4px solid var(--border-black);
+      border-radius: 28px;
+      padding: 28px 24px;
+      box-shadow: 8px 8px 0px var(--border-black);
+      position: relative;
+    }
+
+    /* Header & Karakter Julius The Monkey */
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 24px;
+      border-bottom: 4px solid var(--border-black);
+      padding-bottom: 18px;
+      background: var(--paul-blue);
+      margin: -28px -24px 24px -24px;
+      padding: 20px 24px;
+      border-top-left-radius: 24px;
+      border-top-right-radius: 24px;
+      color: #fff;
+    }
+
+    .julius-avatar {
+      width: 75px;
+      height: 75px;
+      background: #fff;
+      border: 3px solid var(--border-black);
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 3px 3px 0px var(--border-black);
+      flex-shrink: 0;
+      transform: rotate(-3deg);
+    }
+
+    .header-text h1 {
+      font-family: 'Bungee', cursive;
+      font-size: 1.8rem;
+      color: var(--paul-mustard);
+      text-shadow: 2.5px 2.5px 0px var(--border-black);
+      line-height: 1;
+      letter-spacing: 1px;
+    }
+
+    .header-text p {
+      font-size: 0.78rem;
+      color: #fff;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      margin-top: 6px;
+      text-transform: uppercase;
+    }
+
+    /* Input Box Area */
+    .input-box {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .input-box input {
+      flex: 1;
+      background: #fff;
+      border: 3px solid var(--border-black);
+      border-radius: 16px;
+      padding: 14px 16px;
+      color: var(--charcoal);
+      font-size: 0.95rem;
+      font-weight: 700;
+      outline: none;
+      box-shadow: 3px 3px 0px var(--border-black);
+      transition: all 0.15s ease;
+    }
+
+    .input-box input:focus {
+      background: #fffdf5;
+      border-color: var(--paul-red);
+    }
+
+    .btn-add {
+      background: var(--paul-red);
+      color: #fff;
+      border: 3px solid var(--border-black);
+      border-radius: 16px;
+      padding: 0 20px;
+      font-family: 'Bungee', cursive;
+      font-size: 1.4rem;
+      cursor: pointer;
+      box-shadow: 3px 3px 0px var(--border-black);
+      transition: all 0.1s ease;
+    }
+
+    .btn-add:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 5px 5px 0px var(--border-black);
+      background: #ff3838;
+    }
+
+    .btn-add:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0px var(--border-black);
+    }
+
+    /* Filter Tabs */
+    .filter-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      background: #fff;
+      border: 3px solid var(--border-black);
+      color: var(--charcoal);
+      padding: 8px 0;
+      border-radius: 12px;
+      font-weight: 900;
+      font-size: 0.75rem;
+      cursor: pointer;
+      text-transform: uppercase;
+      box-shadow: 3px 3px 0px var(--border-black);
+      transition: all 0.15s;
+    }
+
+    .tab-btn.active {
+      background: var(--paul-mustard);
+      color: var(--border-black);
+    }
+
+    /* Task List Container */
+    .task-list {
+      list-style: none;
+      max-height: 300px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .task-list::-webkit-scrollbar {
+      width: 8px;
+    }
+    .task-list::-webkit-scrollbar-thumb {
+      background: var(--paul-red);
+      border: 2px solid var(--border-black);
+      border-radius: 10px;
+    }
+
+    .task-item {
+      background: #fff;
+      border: 3px solid var(--border-black);
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 3.5px 3.5px 0px var(--border-black);
+      transition: all 0.15s ease;
+    }
+
+    .task-item:hover {
+      transform: translateY(-2px);
+      box-shadow: 5.5px 5.5px 0px var(--border-black);
+    }
+
+    .task-content {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1;
+      cursor: pointer;
+    }
+
+    .checkbox-custom {
+      width: 24px;
+      height: 24px;
+      border: 3px solid var(--border-black);
+      border-radius: 8px;
+      background: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-weight: 900;
+      font-size: 0.95rem;
+      color: transparent;
+      transition: all 0.15s;
+    }
+
+    .task-item.completed .checkbox-custom {
+      background: var(--paul-mustard);
+      color: var(--border-black);
+    }
+
+    .task-text {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--charcoal);
+      word-break: break-word;
+    }
+
+    .task-item.completed .task-text {
+      text-decoration: line-through;
+      color: #999;
+    }
+
+    .btn-delete {
+      background: var(--paul-red);
+      border: 2.5px solid var(--border-black);
+      color: #fff;
+      border-radius: 10px;
+      width: 32px;
+      height: 32px;
+      font-weight: 900;
+      font-size: 0.9rem;
+      cursor: pointer;
+      box-shadow: 2px 2px 0px var(--border-black);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transition: all 0.1s;
+    }
+
+    .btn-delete:hover {
+      background: #c71f1f;
+      transform: scale(1.05);
+    }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 30px 10px;
+      color: #888;
+      font-weight: 900;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* Footer Stats & Retro Bar */
+    .footer-stats {
+      margin-top: 20px;
+      padding-top: 15px;
+      border-top: 3px dashed var(--border-black);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      font-weight: 900;
+      color: var(--charcoal);
+    }
+
+    .progress-bar-bg {
+      width: 100%;
+      height: 12px;
+      background: #fff;
+      border-radius: 10px;
+      margin-top: 10px;
+      overflow: hidden;
+      border: 2.5px solid var(--border-black);
+      box-shadow: 2px 2px 0px var(--border-black);
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: var(--paul-red);
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-wrapper">
+    <!-- Stiker Hiasan Top Right -->
+    <div class="sticker-tag">JULIUS APPROVED</div>
+
+    <div class="app-card">
+      <!-- Header dengan Ilustrasi Karakter Julius Paul Frank Authentic -->
+      <div class="header">
+        <div class="julius-avatar">
+          <!-- SVG Julius Monkey khas Paul Frank Vintage -->
+          <svg width="65" height="65" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Telinga Kiri & Kanan -->
+            <circle cx="16" cy="45" r="13" fill="#8B4513" stroke="#121212" stroke-width="3.5"/>
+            <circle cx="16" cy="45" r="6.5" fill="#F4A460" stroke="#121212" stroke-width="2.5"/>
+            <circle cx="84" cy="45" r="13" fill="#8B4513" stroke="#121212" stroke-width="3.5"/>
+            <circle cx="84" cy="45" r="6.5" fill="#F4A460" stroke="#121212" stroke-width="2.5"/>
+            
+            <!-- Kepala Utama Cokelat -->
+            <ellipse cx="50" cy="46" rx="33" ry="27" fill="#8B4513" stroke="#121212" stroke-width="3.5"/>
+            
+            <!-- Area Mulut Krem Khas Paul Frank -->
+            <ellipse cx="50" cy="58" rx="27" ry="18" fill="#F4A460" stroke="#121212" stroke-width="3.5"/>
+            
+            <!-- Mulut Merah Lebar khas Julius -->
+            <path d="M 28 55 Q 50 78 72 55 Z" fill="#e62b2b" stroke="#121212" stroke-width="3"/>
+            
+            <!-- Mata Julius Vintage -->
+            <ellipse cx="38" cy="38" rx="4" ry="5.5" fill="#121212"/>
+            <ellipse cx="62" cy="38" rx="4" ry="5.5" fill="#121212"/>
+            <circle cx="36.5" cy="36.5" r="1.5" fill="#FFF"/>
+            <circle cx="60.5" cy="36.5" r="1.5" fill="#FFF"/>
+            
+            <!-- Bintik Hidung -->
+            <ellipse cx="50" cy="50" rx="3.5" ry="2" fill="#121212"/>
+          </svg>
+        </div>
+        <div class="header-text">
+          <h1>JULIUS.DO</h1>
+          <p>PAUL FRANK Y2K EDITION</p>
+        </div>
+      </div>
+
+      <!-- Input Form -->
+      <div class="input-box">
+        <input type="text" id="taskInput" placeholder="Tulis rencana kamu..." maxlength="50" />
+        <button class="btn-add" id="addBtn">+</button>
+      </div>
+
+      <!-- Filter Tabs -->
+      <div class="filter-tabs">
+        <button class="tab-btn active" onclick="setFilter('all')">ALL</button>
+        <button class="tab-btn" onclick="setFilter('active')">ACTIVE</button>
+        <button class="tab-btn" onclick="setFilter('completed')">DONE 🔥</button>
+      </div>
+
+      <!-- Task List Container -->
+      <ul class="task-list" id="taskList">
+        <!-- Task items akan dimasukkan secara dinamis via JavaScript -->
+      </ul>
+
+      <!-- Footer Stats -->
+      <div class="footer-stats">
+        <span id="statsText">0 DARI 0 SELESAI</span>
+        <span style="color: var(--paul-red)">EST. 2000s</span>
+      </div>
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="progressBar"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // State Aplikasi (Data tersimpan di LocalStorage)
+    let tasks = JSON.parse(localStorage.getItem('julius_y2k_todos')) || [
+      { id: 1, text: 'Beli Paul Frank Tee Vintage 🐵', completed: true },
+      { id: 2, text: 'Dengerin Musik Pop Rock 2000an 🎧', completed: false }
+    ];
+    let currentFilter = 'all';
+
+    // Element Selector
+    const taskInput = document.getElementById('taskInput');
+    const addBtn = document.getElementById('addBtn');
+    const taskList = document.getElementById('taskList');
+    const statsText = document.getElementById('statsText');
+    const progressBar = document.getElementById('progressBar');
+
+    // Save Data ke LocalStorage
+    function saveData() {
+      localStorage.setItem('julius_y2k_todos', JSON.stringify(tasks));
+      renderTasks();
+    }
+
+    // Render List Tugas
+    function renderTasks() {
+      taskList.innerHTML = '';
+
+      let filteredTasks = tasks.filter(task => {
+        if (currentFilter === 'active') return !task.completed;
+        if (currentFilter === 'completed') return task.completed;
+        return true;
+      });
+
+      if (filteredTasks.length === 0) {
+        taskList.innerHTML = `<div class="empty-state">TIDAK ADA TUGAS! SANTAI DULU 🐵</div>`;
+      } else {
+        filteredTasks.forEach(task => {
+          const li = document.createElement('li');
+          li.className = `task-item ${task.completed ? 'completed' : ''}`;
+          li.innerHTML = `
+            <div class="task-content" onclick="toggleTask(${task.id})">
+              <div class="checkbox-custom">${task.completed ? '✓' : ''}</div>
+              <span class="task-text">${escapeHtml(task.text)}</span>
+            </div>
+            <button class="btn-delete" onclick="deleteTask(${task.id})">✕</button>
+          `;
+          taskList.appendChild(li);
+        });
+      }
+
+      updateStats();
+    }
+
+    // Tambah Tugas Baru
+    function addTask() {
+      const text = taskInput.value.trim();
+      if (text === '') return;
+
+      const newTask = {
+        id: Date.now(),
+        text: text,
+        completed: false
+      };
+
+      tasks.unshift(newTask);
+      taskInput.value = '';
+      saveData();
+    }
+
+    // Toggle Selesai / Belum
+    function toggleTask(id) {
+      tasks = tasks.map(task => {
+        if (task.id === id) {
+          return { ...task, completed: !task.completed };
+        }
+        return task;
+      });
+      saveData();
+    }
+
+    // Hapus Tugas
+    function deleteTask(id) {
+      tasks = tasks.filter(task => task.id !== id);
+      saveData();
+    }
+
+    // Update Bar Kemajuan
+    function updateStats() {
+      const total = tasks.length;
+      const completed = tasks.filter(t => t.completed).length;
+      const percent = total === 0 ? 0 : Math.round((completed / total) * 100);
+
+      statsText.innerText = `${completed} DARI ${total} SELESAI (${percent}%)`;
+      progressBar.style.width = `${percent}%`;
+    }
+
+    // Filter Switcher
+    function setFilter(filter) {
+      currentFilter = filter;
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('active');
+      });
+      event.target.classList.add('active');
+      renderTasks();
+    }
+
+    // Sanitisasi HTML Sederhana
+    function escapeHtml(text) {
+      return text.replace(/[&<>"']/g, function(m) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' }[m];
+      });
+    }
+
+    // Event Listeners
+    addBtn.addEventListener('click', addTask);
+    taskInput.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') addTask();
+    });
+
+    // Initial Render
+    renderTasks();
+  </script>
+</body>
+</html>
